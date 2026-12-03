@@ -151,6 +151,8 @@ services:
   database_migration:
     container_name: bigcapital-database-migration
     image: bigcapital-migration:latest
+    profiles:
+      - migration
      
     environment:
       # Database
