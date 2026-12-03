@@ -150,7 +150,7 @@ services:
 
   database_migration:
     container_name: bigcapital-database-migration
-       image: bigcapital-migration:latest
+    image: bigcapital-migration:latest
      
     environment:
       # Database
@@ -169,7 +169,7 @@ services:
   mysql:
     container_name: bigcapital-mysql
     restart: on-failure
-        image: bigcapital-mysql:latest
+    image: bigcapital-mysql:latest
     environment:
       - MYSQL_DATABASE=${SYSTEM_DB_NAME}
       - MYSQL_USER=${DB_USER}
@@ -185,7 +185,7 @@ services:
   redis:
     container_name: bigcapital-redis
     restart: on-failure
-        image: bigcapital-redis:latest
+    image: bigcapital-redis:latest
     expose:
       - '6379'
     volumes:
