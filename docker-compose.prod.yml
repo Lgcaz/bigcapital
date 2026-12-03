@@ -9,7 +9,7 @@ services:
       - server
       - webapp   
     ports:
-      - '192.168.1.2:${PUBLIC_PROXY_PORT:-80}:80'
+      - '192.168.1.2:8085:8085'
       - '192.168.1.2:${PUBLIC_PROXY_SSL_PORT:-443}:443'
     tty: true
     volumes:
@@ -169,7 +169,7 @@ services:
   mysql:
     container_name: bigcapital-mysql
     restart: on-failure
-        image: bigcapital-mysql:latest
+    image: bigcapital-mysql:latest
     environment:
       - MYSQL_DATABASE=${SYSTEM_DB_NAME}
       - MYSQL_USER=${DB_USER}
@@ -185,7 +185,7 @@ services:
   redis:
     container_name: bigcapital-redis
     restart: on-failure
-        image: bigcapital-redis:latest
+    image: bigcapital-redis:latest
     expose:
       - '6379'
     volumes:
