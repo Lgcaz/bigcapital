@@ -150,9 +150,8 @@ services:
 
   database_migration:
     container_name: bigcapital-database-migration
-    build:
-      context: ./
-      dockerfile: docker/migration/Dockerfile
+       image: bigcapital-migration:latest
+     
     environment:
       # Database
       - DB_HOST=mysql
@@ -170,8 +169,7 @@ services:
   mysql:
     container_name: bigcapital-mysql
     restart: on-failure
-    build:
-      context: ./docker/mariadb
+        image: bigcapital-mysql:latest
     environment:
       - MYSQL_DATABASE=${SYSTEM_DB_NAME}
       - MYSQL_USER=${DB_USER}
@@ -187,8 +185,7 @@ services:
   redis:
     container_name: bigcapital-redis
     restart: on-failure
-    build:
-      context: ./docker/redis
+        image: bigcapital-redis:latest
     expose:
       - '6379'
     volumes:
