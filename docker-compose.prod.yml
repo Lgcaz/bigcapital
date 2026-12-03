@@ -151,6 +151,7 @@ services:
   database_migration:
     container_name: bigcapital-database-migration
     image: bigcapital-migration:latest
+    pull_policy: never
     profiles:
       - migration
      
@@ -172,6 +173,7 @@ services:
     container_name: bigcapital-mysql
     restart: on-failure
     image: bigcapital-mysql:latest
+    pull_policy: never
     environment:
       - MYSQL_DATABASE=${SYSTEM_DB_NAME}
       - MYSQL_USER=${DB_USER}
@@ -188,6 +190,7 @@ services:
     container_name: bigcapital-redis
     restart: on-failure
     image: bigcapital-redis:latest
+    pull_policy: never
     expose:
       - '6379'
     volumes:
